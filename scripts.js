@@ -1,9 +1,9 @@
 /*-------------------- Factory Function ----------------------*/
-const player = (name, marker) => {
+const createPlayer = (name, marker) => {
     return { name, marker };
 };
 
-/*-------------------- Module GameBoard ----------------------*/
+/*-------------------- Module GameBoard State ----------------------*/
 
 const Gameboard = (() => {
     let board = ["", "", "", "", "", "", "", "", ""];
@@ -15,13 +15,80 @@ const Gameboard = (() => {
             board[position] = marker;
             return true;
         }
-            return false;
-        };
+        return false;
+    };
 
-        const reset = () => {
-            board = ["", "", "", "", "", "", "", "", ""];
-        };
+    const reset = () => {
+        board = ["", "", "", "", "", "", "", "", ""];
+    };
 
-        return { getBoard, setMark, reset };
-        
-    })();
+    return { getBoard, setMark, reset };
+})();
+
+/*-------------------- Module Control: turn, result, gameFlow ----------------------*/
+
+const GameController = (() => {
+    const players = [
+        createPlayer("Player 1", "X"),
+        createPlayer("Player 2", "O")
+    ];
+
+    let currentPlayer = players[0];
+    let gameOver = false;
+
+    const switchTurns = () => {
+        currentPlayer = currentPlayer === players[0] ? players[1] : players[0];
+    };
+
+    const getCurrentPlayer = () => currentPlayer;
+
+    const checkWin = () => {
+        const winningCombos = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], 
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], 
+            [0, 4, 8], [2, 4, 6]
+        ];
+        const currentBoard = Gameboard.getBoard();
+
+        return winningCombos.some((combo) => 
+            combo.every((position) => currentBoard[position] === currentPlayer.marker)
+       );
+    };
+
+    const checkTie = () => {
+        return Gameboard.getBoard().every((cell) => cell !== "");
+
+    };
+
+    const playRound = (position) => {
+        if (gameOver)
+            return;
+
+        const playerMove = Gameboard.setMark(position, currentPlayer.marker);
+        if (!playerMove)
+            return "Choose another spot";
+
+
+        if (checkWin()) {
+            gameOver = true; 
+            return `${currentPlayer.marker} wins!`;
+        }
+
+        if (checkTie()) {
+            gameOver = true; 
+            return `It's a tie!`;
+        }
+
+        switchTurns();
+        return `${currentPlayer.name}'s turn (${currentPlayer.marker})`;
+    };
+
+    const restart = () => {
+        Gameboard.reset();
+        currentPlayer = players[0];
+        gameOver = false;
+    };
+
+    return { playRound, getCurrentPlayer, restart };
+
+})();
