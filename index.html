@@ -10,8 +10,17 @@
 
   <div class="game-container">
     <h1>Tic-Tac-Toe</h1>
-    <div id="status"></div>
+    <div id="status">Enter Names and Start</div>
     
+    <div id="playerInput">
+      <label for="playerName1">Player Name 1 (X):</label>
+        <input type="text" id="playerName1" placeholder="Enter your name" >
+      <label for="playerName2">Player Name 2 (O):</label>
+        <input type="text" id="playerName2" placeholder="Enter your name" >
+
+      <button id="startGame">Start Game</button>
+    </div>
+
     <div class="board" id="board">
       <div class="cell" data-index="0"></div>
       <div class="cell" data-index="1"></div>

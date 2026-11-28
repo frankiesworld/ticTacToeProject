@@ -33,8 +33,16 @@ const GameController = (() => {
         createPlayer("Player 2", "O")
     ];
 
+    const setPlayerNames = (player1, player2) => {
+        players[0].name = player1;
+        players[1].name = player2;
+    };
+
+
+
+
     let currentPlayer = players[0];
-    let gameOver = false;
+    let gameOver = true; // Game starts in a non-active state until players are set
 
     const switchTurns = () => {
         currentPlayer = currentPlayer === players[0] ? players[1] : players[0];
@@ -62,7 +70,7 @@ const GameController = (() => {
 
     const playRound = (position) => {
         if (gameOver)
-            return "Winner has been crowned! Restart";
+            return "Press start to Play!";
 
         const playerMove = Gameboard.setMark(position, currentPlayer.marker);
         if (!playerMove)
@@ -71,7 +79,7 @@ const GameController = (() => {
 
         if (checkWin()) {
             gameOver = true; 
-            return `${currentPlayer.marker} wins!`;
+            return `${currentPlayer.name} wins!`;
         }
 
         if (checkTie()) {
@@ -89,7 +97,7 @@ const GameController = (() => {
         gameOver = false;
     };
 
-    return { playRound, getCurrentPlayer, restart };
+    return { setPlayerNames, playRound, getCurrentPlayer, restart };
 
 })();
 
@@ -101,6 +109,24 @@ const DisplayController = (() => {
     const cells = document.querySelectorAll('.cell');
     const status = document.getElementById('status');
     const restartButton = document.getElementById('restart');
+    const playerName1 = document.getElementById('playerName1');
+    const playerName2 = document.getElementById('playerName2');
+    const startButton = document.getElementById('startGame');
+
+    startButton.addEventListener('click', () => {
+        const name1 = playerName1.value.trim() || "Player 1";
+        const name2 = playerName2.value.trim() || "Player 2";
+
+
+        GameController.setPlayerNames(name1, name2);
+
+        GameController.restart(); // Start the game
+
+        status.textContent = `${GameController.getCurrentPlayer().name}'s turn (${GameController.getCurrentPlayer().marker})`;
+
+        render(); // Render the initial empty board
+    });
+
 
     const render = () => {
        cells.forEach((cell, position) => {
@@ -119,7 +145,7 @@ const DisplayController = (() => {
 
     restartButton.addEventListener('click', () => {
         GameController.restart();
-        status.textContent = `${GameController.getCurrentPlayer().name}'s turn`;
+        status.textContent = `${GameController.getCurrentPlayer().name}'s turn (${GameController.getCurrentPlayer().marker})`;
         render();
     });
 
