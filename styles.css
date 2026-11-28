@@ -6,7 +6,45 @@
     height: 100vh;
     margin: 0 auto;
     background-color: #0070da;
+    color: rgb(121, 187, 192);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    font-size: 24px;
+}
 
+#status {
+    padding: 20px;
+}
+
+#playerInput {
+    display: grid;
+    grid-template-rows: repeat(3, auto);
+    gap: 10px;
+    margin-bottom: 24px;
+    place-items: center;
+}
+
+input {
+    height: 2rem;
+    width: 15rem;
+}
+
+#startGame {
+    height: 2rem;
+    width: 6rem;
+    border: transparent;
+    border-radius: 10px;
+    background: #4ee4e4;
+    cursor: grab;
+}
+
+#restart {
+    height: 2rem;
+    width: 6rem;
+    border: transparent;
+    border-radius: 10px;
+    background: #4ee4e4;
+    cursor: grab;
 }
 
 #board {
