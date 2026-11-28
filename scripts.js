@@ -62,7 +62,7 @@ const GameController = (() => {
 
     const playRound = (position) => {
         if (gameOver)
-            return;
+            return "Winner has been crowned! Restart";
 
         const playerMove = Gameboard.setMark(position, currentPlayer.marker);
         if (!playerMove)
@@ -90,5 +90,39 @@ const GameController = (() => {
     };
 
     return { playRound, getCurrentPlayer, restart };
+
+})();
+
+
+/*-------------------- Module DOM DISPLAY ----------------------*/
+
+
+const DisplayController = (() => {
+    const cells = document.querySelectorAll('.cell');
+    const status = document.getElementById('status');
+    const restartButton = document.getElementById('restart');
+
+    const render = () => {
+       cells.forEach((cell, position) => {
+            cell.textContent = Gameboard.getBoard()[position];
+        });
+    };
+
+    cells.forEach((cell) => {
+        cell.addEventListener('click', () => {
+            const position = Number(cell.dataset.index);
+            const message = GameController.playRound(position);
+            status.textContent = message;
+            render();
+        });
+    });
+
+    restartButton.addEventListener('click', () => {
+        GameController.restart();
+        status.textContent = `${GameController.getCurrentPlayer().name}'s turn`;
+        render();
+    });
+
+    return { render };
 
 })();
